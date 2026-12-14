@@ -3,183 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Darshil Soni Portfolio</title>
+<title>Darshil Soni | Software Developer &amp; UI/UX Portfolio</title>
+<meta name="description" content="Darshil Soni, software developer with a strong interest in UI/UX. Live projects, mobile apps and creative work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
-    --bg: #ffffff;
-    --fg: #0b0b0b;
-    --muted: #5c5c5c;
-    --line: #e3e3e3;
-    --panel: #f5f5f5;
-    --on-fg: #ffffff;
-    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0b0b0b; --fg: #f4f4f4; --muted: #a3a3a3; --line: #2a2a2a; --panel: #141414; --on-fg: #0b0b0b;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0b0b0b; --fg: #f4f4f4; --muted: #a3a3a3; --line: #2a2a2a; --panel: #141414; --on-fg: #0b0b0b;
     color-scheme: dark;
+    --bg: #1e1e1e;
+    --fg: #f5f6f8;
+    --muted: #b3b3b3;
+    --line: #3c3c3c;
+    --panel: #292929;
+    --accent: #4da3ff;  --accent-soft: #263240;
+    --teal: #2dd4bf;    --teal-soft: #1f3331;
+    --on-accent: #0f1720;
+    --live: #4ade80;    --live-soft: #1f3125;
+    --dev: #fbbf24;     --dev-soft: #342c18;
+    --proj: #7db8ff;    --proj-soft: #212f42;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.6;
-    padding-block: 28px 48px;
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--font); font-size: 16px; line-height: 1.65;
+    padding-block: 24px 48px;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
     -webkit-font-smoothing: antialiased;
   }
   img { max-width: 100%; }
-  .wrap { max-width: 1040px; margin: 0 auto; }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-  .eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-
-  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--fg); }
-  .bar strong { font-weight: 600; letter-spacing: -0.01em; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .bar strong { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
   .bar nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-  .bar nav a { text-decoration: none; font-size: 14px; color: var(--muted); }
-  .bar nav a:hover { color: var(--fg); text-decoration: underline; }
+  .bar nav a { text-decoration: none; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+  .bar nav a:hover { color: var(--accent); }
 
-  .hero { padding-block: 88px 72px; }
-  .hero .eyebrow { margin: 0 0 20px; }
-  h1 { font-size: clamp(44px, 9vw, 92px); line-height: 1; font-weight: 600; letter-spacing: -0.04em; margin: 0 0 24px; text-wrap: balance; }
-  .lead { font-size: clamp(19px, 2.6vw, 26px); line-height: 1.4; max-width: 30em; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: pretty; }
-  .sub { color: var(--muted); max-width: 40em; margin: 0 0 32px; text-wrap: pretty; }
+  .hero { padding-block: 80px 64px; }
+  .kicker { display: inline-block; margin: 0 0 22px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; }
+  h1 { font-size: clamp(42px, 8.5vw, 88px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; margin: 0 0 22px; text-wrap: balance; }
+  .lead { font-size: clamp(19px, 2.6vw, 26px); line-height: 1.4; max-width: 30em; margin: 0 0 14px; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
+  .sub { color: var(--muted); max-width: 42em; margin: 0 0 30px; text-wrap: pretty; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
-  .btn { display: inline-block; padding: 12px 22px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--fg); border-radius: 2px; }
-  .btn.solid { background: var(--fg); color: var(--on-fg); }
-  .btn.solid:hover { opacity: 0.85; }
-  .btn.ghost:hover { background: var(--fg); color: var(--on-fg); }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--accent); border-radius: 10px; color: var(--accent); }
+  .btn.solid { background: var(--accent); color: var(--on-accent); }
+  .btn.solid:hover { filter: brightness(1.1); }
+  .btn.ghost:hover { background: var(--accent-soft); }
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 24px; border-top: 1px solid var(--line); padding-top: 24px; margin: 0; }
-  .facts dt { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .facts dt { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--accent); }
   .facts dd { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 
-  .block { padding-block: 64px; border-top: 1px solid var(--fg); }
-  .block h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px; }
-  .block > .intro-text { color: var(--muted); max-width: 44em; margin: 0 0 40px; }
+  .block { padding-block: 64px; border-top: 1px solid var(--line); }
+  .block h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 10px; }
+  .block > .intro-text { color: var(--muted); max-width: 46em; margin: 0 0 36px; text-wrap: pretty; }
 
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); overflow: hidden; transition: border-color .15s; }
-  .card:hover { border-color: var(--fg); }
-  .cover { aspect-ratio: 8 / 5; background: var(--panel); border-bottom: 1px solid var(--line); color: var(--fg); display: block; width: 100%; }
+  .plist { display: grid; gap: 20px; }
+  .proj { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); align-items: center; }
+  .cover { aspect-ratio: 8 / 5; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--accent); }
   .cover svg { display: block; width: 100%; height: 100%; }
-  .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .card h3 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-  .tag-line { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; margin: 0; }
-  .card p.desc { margin: 0; color: var(--muted); text-wrap: pretty; }
-  .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
-  .card li { margin-bottom: 4px; }
-  .card .link { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 500; }
+  .pbody { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .phead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+  .proj h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .status.live { color: var(--live); background: var(--live-soft); }
+  .status.live::before { animation: pulse 2s ease-out infinite; }
+  .status.dev { color: var(--dev); background: var(--dev-soft); }
+  .status.proj { color: var(--proj); background: var(--proj-soft); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+  .tag-line { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0; }
+  .proj .desc { margin: 0; color: var(--muted); max-width: 62ch; text-wrap: pretty; font-size: 15px; }
+  .plink { font-size: 15px; font-weight: 700; margin-top: 4px; width: fit-content; text-decoration: none; }
+  .plink:hover { text-decoration: underline; }
+  .plink.liveink { color: var(--live); }
 
-  .plist { border-top: 1px solid var(--line); }
-  .proj { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 28px; padding-block: 24px; border-bottom: 1px solid var(--line); align-items: start; }
-  .proj .cover { aspect-ratio: 8 / 5; border: 1px solid var(--line); border-radius: 3px; }
-  .pbody { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-  .phead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
-  .proj h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
-  .status { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-  .proj .desc { margin: 0; color: var(--muted); max-width: 60ch; text-wrap: pretty; font-size: 15px; }
-  .plink { font-size: 14.5px; font-weight: 500; margin-top: 2px; width: fit-content; }
-
-  /* Design portfolio */
   .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
-  .tools li { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.02em; padding: 6px 12px; border: 1px solid var(--fg); border-radius: 2px; }
+  .tools li { font-size: 13.5px; font-weight: 600; padding: 6px 14px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; }
   .dgroup { padding-top: 44px; }
   .dgroup:first-of-type { padding-top: 32px; }
   .dhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
-  .dhead h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .dhead h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
   .dhead p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 46ch; }
   .gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
   .gal figure { margin: 0; min-width: 0; }
-  .media { display: block; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; object-fit: cover; aspect-ratio: 16 / 10; }
-  .gal.tall .media { aspect-ratio: 4 / 5; }
-  iframe.media { border: 1px solid var(--line); aspect-ratio: 16 / 9; }
+  .media { display: block; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; object-fit: cover; aspect-ratio: 16 / 10; }
   .gal.square .media { aspect-ratio: 1 / 1; }
+  .gal.tall .media { aspect-ratio: 4 / 5; }
+  iframe.media { aspect-ratio: 16 / 9; }
   figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
-  figcaption strong { display: block; color: var(--fg); font-weight: 600; font-size: 15px; }
+  figcaption strong { display: block; color: var(--fg); font-weight: 700; font-size: 15px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 12px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; }
+  .steps h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+  .steps p { margin: 0; font-size: 14.5px; color: var(--muted); }
 
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
   .two > div { min-width: 0; }
-  h3.label { margin: 0 0 18px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  h3.label { margin: 0 0 18px; font-size: 17px; font-weight: 700; color: var(--accent); }
   .skills { margin: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px 20px; }
-  .skills dt { font-weight: 600; }
+  .skills dt { font-weight: 700; }
   .skills dd { margin: 0; color: var(--muted); }
   .row { padding-block: 20px; border-top: 1px solid var(--line); }
   .row:first-of-type { border-top: 0; padding-top: 0; }
-  .row h4 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-  .row .meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .row h4 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .row .meta { font-size: 13.5px; font-weight: 600; color: var(--accent); margin-top: 2px; }
   .row p { margin: 8px 0 0; color: var(--muted); text-wrap: pretty; }
+  .note { margin: 28px 0 0; padding: 18px 22px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; text-wrap: pretty; }
+  .note strong { color: var(--accent); }
 
-  .roles { font-family: var(--font-mono); font-size: 13.5px; letter-spacing: 0.02em; color: var(--muted); max-width: 52em; margin: 12px 0 0; line-height: 1.8; }
-  .contact-mail { font-size: clamp(24px, 5vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 8px 0 28px; overflow-wrap: anywhere; user-select: all; }
-  .contact-phone { font-size: clamp(18px, 3vw, 24px); font-weight: 500; letter-spacing: -0.01em; margin: -12px 0 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; user-select: all; }
-  .contact-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
+  .roles { color: var(--muted); max-width: 46em; margin: 12px 0 0; }
+  .contact-mail { font-size: clamp(24px, 5vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin: 8px 0 24px; overflow-wrap: anywhere; user-select: all; color: var(--accent); }
+  .contact-phone { font-size: clamp(18px, 3vw, 24px); font-weight: 600; margin: -10px 0 26px; user-select: all; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 600; }
 
-  footer { padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer { padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: 14px; }
 
   @media (max-width: 1024px) {
     body { font-size: 15.5px; }
-    .hero { padding-block: 64px 56px; }
+    .hero { padding-block: 60px 52px; }
     .block { padding-block: 52px; }
     .two { gap: 32px; }
-    .skills { grid-template-columns: 124px minmax(0, 1fr); gap: 12px 16px; }
-    .proj { grid-template-columns: 160px minmax(0, 1fr); gap: 22px; }
+    .proj { grid-template-columns: 180px minmax(0, 1fr); gap: 22px; }
     .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
     .two { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .skills { grid-template-columns: 140px minmax(0, 1fr); }
   }
   @media (max-width: 600px) {
-    body { font-size: 15px; padding-block: 20px 36px; }
-    .bar { gap: 8px 16px; padding-bottom: 14px; }
+    body { font-size: 15px; padding-block: 18px 36px; }
     .bar nav { gap: 0 4px; margin-left: -8px; }
     .bar nav a { padding: 10px 8px; }
-    .hero { padding-block: 40px 40px; }
-    .hero .eyebrow { margin-bottom: 14px; }
-    h1 { letter-spacing: -0.035em; }
-    .sub { margin-bottom: 24px; }
+    .hero { padding-block: 40px; }
     .actions { flex-direction: column; margin-bottom: 36px; }
     .btn { text-align: center; padding: 14px 20px; }
-    .facts { gap: 18px 16px; padding-top: 20px; }
     .facts dt { font-size: 19px; }
     .facts dd { font-size: 13px; }
     .block { padding-block: 40px; }
-    .block > .intro-text { margin-bottom: 28px; }
-    .proj { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 22px; }
-    .proj .cover { width: 150px; }
-    .gal { grid-template-columns: minmax(0, 1fr); }
+    .proj { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; }
+    .gal, .steps { grid-template-columns: minmax(0, 1fr); }
     .skills { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .skills dd { margin-bottom: 12px; }
     .plink, .contact-links a { display: inline-block; padding-block: 8px; }
-    .contact-links { gap: 0 24px; }
-    .contact-mail { font-size: clamp(20px, 6.4vw, 28px); margin-bottom: 22px; }
-    .contact-phone { margin-top: -8px; margin-bottom: 20px; }
-    .roles { font-size: 12.5px; line-height: 1.7; }
-    footer { padding-top: 20px; }
+    .contact-mail { font-size: clamp(20px, 6.4vw, 28px); }
   }
-  @media (max-width: 360px) {
-    .facts { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+  @media (max-width: 360px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .status.live::before { animation: none; } }
+
+  /* Dark grey and white theme: multi-colour accents */
+  .kicker { color: var(--teal); background: var(--teal-soft); }
+  .btn { border-color: var(--line); color: var(--fg); }
+  .btn.solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .btn.solid:hover { filter: none; background: #e0e0e0; }
+  .btn.ghost:hover { background: var(--panel); border-color: var(--muted); }
+  .facts div:nth-child(1) dt { color: var(--teal); }
+  .facts div:nth-child(2) dt { color: var(--accent); }
+  .facts div:nth-child(3) dt { color: var(--dev); }
+  .facts div:nth-child(4) dt { color: var(--live); }
+  .tools li { color: var(--fg); background: var(--panel); border: 1px solid var(--line); }
+  .tools li:nth-child(1) { border-color: var(--accent); }
+  .tools li:nth-child(2) { border-color: var(--teal); }
+  .tools li:nth-child(3) { border-color: var(--dev); }
+  .tools li:nth-child(4) { border-color: var(--live); }
+  .cover { color: var(--teal); }
+  .steps li:nth-child(1)::before { background: var(--teal); }
+  .steps li:nth-child(2)::before { background: var(--accent); }
+  .steps li:nth-child(3)::before { background: var(--dev); }
+  .steps li:nth-child(4)::before { background: var(--live); }
+  h3.label { color: var(--teal); }
+  .row .meta { color: var(--accent); }
+  .note { border-left-color: var(--teal); background: var(--panel); }
+  .note strong { color: var(--teal); }
+  .contact-mail { color: var(--fg); }
+  .bar nav a:hover { color: var(--teal); }
+  a:focus-visible, .btn:focus-visible { outline-color: var(--teal); }
 </style>
 </head>
 <body>
@@ -188,8 +196,9 @@
   <header class="bar">
     <strong>Darshil Soni</strong>
     <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#design">Design</a>
+      <a href="#projects">Live projects</a>
+      <a href="#process">How I work</a>
+      <a href="#creative">Creative work</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
@@ -198,13 +207,13 @@
 
   <main>
     <section class="hero">
-      <p class="eyebrow">Software developer · Ahmedabad, India</p>
+      <p class="kicker">Software Developer · Ahmedabad, India</p>
       <h1>Darshil Soni</h1>
-      <p class="lead">I build mobile apps, backends and AI-powered products, and ship them to real users.</p>
-      <p class="sub">IT graduate skilled in Flutter, Python and full-stack development. Published a multiplayer game on Google Play and building apps that run local AI models without paid cloud APIs.</p>
+      <p class="lead">I build mobile and web products that are well engineered and pleasant to use.</p>
+      <p class="sub">IT graduate skilled in Flutter, Firebase and full-stack development, with a strong interest in UI/UX. I care about how a product works under the hood and how it feels to use, and I take both from idea to real users.</p>
       <div class="actions">
-        <a class="btn solid" href="#work">View projects</a>
-        <a class="btn ghost" href="#design">Design work</a>
+        <a class="btn solid" href="#projects">View live projects</a>
+        <a class="btn ghost" href="#creative">Creative work</a>
         <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
       <dl class="facts">
@@ -215,9 +224,9 @@
       </dl>
     </section>
 
-    <section class="block" id="work">
-      <h2>Selected work</h2>
-      <p class="intro-text">Apps, games and full-stack products, from client work shipped to the Play Store to AI tools running on my own machine.</p>
+    <section class="block" id="projects">
+      <h2>Live projects</h2>
+      <p class="intro-text">Products I designed and built end to end, from interface to working software. Each one is live or in active development.</p>
 
       <div class="plist">
         <article class="proj">
@@ -232,10 +241,10 @@
             </svg>
           </div>
           <div class="pbody">
-            <div class="phead"><h3>BitoFact</h3><span class="status">Live</span></div>
+            <div class="phead"><h3>BitoFact</h3><span class="status live">Live</span></div>
             <p class="tag-line">Flutter · Python · Local AI</p>
             <p class="desc">Social knowledge-sharing and learning platform. Personalized facts, friend network, daily streaks, leaderboards and quizzes built from the facts each user has read.</p>
-            <a class="plink" href="https://play.google.com/store/apps/details?id=com.factoraapp.mobile">Google Play ↗</a>
+            <a class="plink liveink" href="https://bitofact.com" target="_blank" rel="noopener noreferrer">Live site: bitofact.com ↗</a>
           </div>
         </article>
         <article class="proj">
@@ -251,7 +260,7 @@
             </svg>
           </div>
           <div class="pbody">
-            <div class="phead"><h3>AURA</h3><span class="status">In development</span></div>
+            <div class="phead"><h3>AURA</h3><span class="status dev">In development</span></div>
             <p class="tag-line">Flutter · Django REST · PostgreSQL · Qwen 2.5</p>
             <p class="desc">Local AI personal assistant. Flutter app with a Django REST backend, running a Qwen 2.5 model locally through LM Studio.</p>
           </div>
@@ -272,10 +281,10 @@
             </svg>
           </div>
           <div class="pbody">
-            <div class="phead"><h3>MealCraft</h3><span class="status">Live</span></div>
+            <div class="phead"><h3>MealCraft</h3><span class="status live">Live</span></div>
             <p class="tag-line">Full-stack · Firebase</p>
             <p class="desc">Meal crafting and food ordering website. Custom meals, real-time order tracking and an admin dashboard with delivery partner management.</p>
-            <a class="plink" href="https://matrix204.github.io/MealCraft/">Live site ↗</a>
+            <a class="plink liveink" href="https://matrix204.github.io/MealCraft/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
           </div>
         </article>
         <article class="proj">
@@ -285,18 +294,14 @@
               <path d="M128 62l22 22M150 62l-22 22"/>
               <circle cx="200" cy="125" r="13"/>
               <path d="M253 112l22 22M275 112l-22 22"/>
-              <circle cx="125" cy="175" r="0"/>
-              <circle cx="200" cy="175" r="0"/>
-              <path d="M128 162l22 22M150 162l-22 22" opacity="0"/>
               <circle cx="275" cy="75" r="13"/>
-              <path d="M178 162l22 22M200 162l-22 22" opacity="0"/>
             </svg>
           </div>
           <div class="pbody">
-            <div class="phead"><h3>Tic Twist</h3><span class="status">Live</span></div>
+            <div class="phead"><h3>Tic Twist</h3><span class="status live">Live</span></div>
             <p class="tag-line">Flutter · Firebase</p>
             <p class="desc">Multiplayer tic-tac-toe with bot mode and online rooms for up to four players. 950+ installs, 5.0 rating.</p>
-            <a class="plink" href="https://play.google.com/store/apps/details?id=com.game.tac_toe">Google Play ↗</a>
+            <a class="plink liveink" href="https://play.google.com/store/apps/details?id=com.game.tac_toe" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
           </div>
         </article>
         <article class="proj">
@@ -310,7 +315,7 @@
             </svg>
           </div>
           <div class="pbody">
-            <div class="phead"><h3>Gesture Guardian</h3><span class="status">Project</span></div>
+            <div class="phead"><h3>Gesture Guardian</h3><span class="status proj">Project</span></div>
             <p class="tag-line">Python · OpenCV · MediaPipe · SQLite</p>
             <p class="desc">Camera-based game controlled by real-time hand tracking. Presented at University Tech-Cast.</p>
           </div>
@@ -325,7 +330,7 @@
             </svg>
           </div>
           <div class="pbody">
-            <div class="phead"><h3>Law &amp; Constitution AI Chatbot</h3><span class="status">Project</span></div>
+            <div class="phead"><h3>Law &amp; Constitution AI Chatbot</h3><span class="status proj">Project</span></div>
             <p class="tag-line">Flutter · Firebase · Gemini API</p>
             <p class="desc">Hackathon AI assistant for questions on Indian law and the Constitution. Led a team of six.</p>
           </div>
@@ -333,12 +338,22 @@
       </div>
     </section>
 
-    <!-- ===== GRAPHIC DESIGN PORTFOLIO (new) ===== -->
-    <section class="block" id="design">
-      <h2>Graphic design</h2>
-      <p class="intro-text">Alongside development, I design: 2D animated advertisements, 3D models and 3D videos, and hand-made portrait artworks.</p>
+    <section class="block" id="process">
+      <h2>How I work</h2>
+      <p class="intro-text">I think about the user and the code together: clear flows, interfaces that are realistic to implement, and layouts that work on small screens first.</p>
+      <ol class="steps">
+        <li><h3>Understand</h3><p>Define the user, the goal and the problem before drawing anything.</p></li>
+        <li><h3>Structure</h3><p>Map screens and flows, then sketch wireframes to settle layout and hierarchy.</p></li>
+        <li><h3>Design</h3><p>Build interfaces and prototypes in Figma with consistent type, colour and spacing.</p></li>
+        <li><h3>Build and refine</h3><p>Implement in Flutter, test on real devices and iterate on what feels wrong.</p></li>
+      </ol>
+    </section>
 
-      <ul class="tools" aria-label="Design tools">
+    <section class="block" id="creative">
+      <h2>Creative work</h2>
+      <p class="intro-text">Made in my free time. These 2D animations, 3D models, 3D videos and portrait artworks show my creative ability and eye for form, colour and motion, and they feed back into the interfaces I build.</p>
+
+      <ul class="tools" aria-label="Creative tools">
         <li>Adobe After Effects</li>
         <li>Adobe Photoshop</li>
         <li>Adobe Illustrator</li>
@@ -348,7 +363,7 @@
       <div class="dgroup">
         <div class="dhead">
           <h3>2D animation advertisements</h3>
-          <p>Motion ads for paying clients. After Effects and Illustrator.</p>
+          <p>Motion ads made in After Effects and Illustrator.</p>
         </div>
         <ul class="gal">
           <li><figure>
@@ -364,7 +379,7 @@
             <figcaption><strong>Ad title 03</strong>After Effects · Illustrator</figcaption>
           </figure></li>
         </ul>
-        <p style="margin:18px 0 0"><a class="plink" href="https://vecta2d.netlify.app">Full 2D video portfolio ↗</a></p>
+        <p style="margin:18px 0 0"><a class="plink" href="https://vecta2d.netlify.app" target="_blank" rel="noopener noreferrer">Full 2D video portfolio ↗</a></p>
       </div>
 
       <div class="dgroup">
@@ -396,11 +411,11 @@
         <ul class="gal">
           <li><figure>
             <iframe class="media" src="https://www.youtube-nocookie.com/embed/THjPJexBGAE" title="3D video 01" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <figcaption><strong>3D video title 01</strong>Blender · After Effects · <a href="https://youtu.be/THjPJexBGAE">Watch on YouTube ↗</a></figcaption>
+            <figcaption><strong>3D video title 01</strong>Blender · After Effects · <a href="https://youtu.be/THjPJexBGAE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
           </figure></li>
           <li><figure>
             <iframe class="media" src="https://www.youtube-nocookie.com/embed/NKWtrGvPwvk" title="3D video 02" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <figcaption><strong>3D video title 02</strong>Blender · After Effects · <a href="https://youtu.be/NKWtrGvPwvk">Watch on YouTube ↗</a></figcaption>
+            <figcaption><strong>3D video title 02</strong>Blender · After Effects · <a href="https://youtu.be/NKWtrGvPwvk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
           </figure></li>
         </ul>
       </div>
@@ -424,25 +439,26 @@
             <figcaption><strong>Portrait 03</strong>Photoshop</figcaption>
           </figure></li>
         </ul>
-        <p style="margin:18px 0 0"><a class="plink" href="https://matrix204.github.io/SketchByDarshil/">More sketches ↗</a></p>
+        <p style="margin:18px 0 0"><a class="plink" href="https://matrix204.github.io/SketchByDarshil/" target="_blank" rel="noopener noreferrer">More sketches ↗</a></p>
       </div>
     </section>
 
     <section class="block" id="about">
       <h2>About</h2>
-      <p class="intro-text">IT graduate from JG University, Ahmedabad. I like building complete products, from the interface to the backend to the store listing.</p>
+      <p class="intro-text">IT graduate from JG University, Ahmedabad. I care about how a product feels to use, and I understand how it is built, from the interface to the backend to the store listing.</p>
       <div class="two">
         <div>
           <h3 class="label">Skills</h3>
           <dl class="skills">
-            <dt>Languages</dt><dd>C, C++, Java, Python, Dart</dd>
+            <dt>UI/UX design</dt><dd>Figma, wireframing, prototyping, mobile-first and responsive layouts</dd>
+            <dt>Creative tools</dt><dd>Adobe After Effects, Adobe Photoshop, Adobe Illustrator, Blender</dd>
             <dt>App development</dt><dd>Flutter, Android Studio, Firebase</dd>
             <dt>Web</dt><dd>HTML, CSS, JavaScript</dd>
             <dt>Backend</dt><dd>Django, Django REST Framework, REST APIs</dd>
             <dt>Databases</dt><dd>MySQL, SQLite, PostgreSQL, Firebase</dd>
+            <dt>Languages</dt><dd>C, C++, Java, Python, Dart</dd>
             <dt>AI and vision</dt><dd>Qwen 2.5, OpenCV, MediaPipe, LM Studio</dd>
-            <dt>Design and motion</dt><dd>Adobe After Effects, Adobe Photoshop, Adobe Illustrator, Blender</dd>
-            <dt>Tools</dt><dd>Git, GitHub, Figma</dd>
+            <dt>Tools</dt><dd>Git, GitHub</dd>
             <dt>Core</dt><dd>OOP, Data Structures and Algorithms</dd>
           </dl>
         </div>
@@ -469,24 +485,18 @@
 
     <section class="block" id="experience">
       <h2>Experience</h2>
-      <p class="intro-text">Full-time work and freelance projects.</p>
+      <p class="intro-text">Self-directed product work and freelance projects.</p>
       <div class="two">
         <div>
           <div class="row">
-            <h4>Full Stack Developer</h4>
-            <div class="meta">GRADS · Hybrid · Sep 2025 to Sep 2026</div>
-            <p>Full stack development in a hybrid role.</p>
+            <h4>Self-directed learning through real projects</h4>
+            <div class="meta">Independent · Sep 2025 to Sep 2026</div>
+            <p>Full stack product work built for my own learning and understanding, not shipped as client work. I designed and developed complete applications, from UI and UX to backend and data.</p>
           </div>
           <div class="row">
             <h4>Flutter App Developer, Tic Twist</h4>
             <div class="meta">Freelance · Google Play Store</div>
             <p>Built and shipped a multiplayer game for an independent client, from requirements to Play Store deployment. Implemented bot mode, local multiplayer and real-time online rooms for up to four players using Firebase.</p>
-          </div>
-          <div class="row">
-            <h4>Freelance Video Designer, 2D Advertisements</h4>
-            <div class="meta">After Effects · Illustrator</div>
-            <p>Created 2D advertisement videos for paying clients, managing requirements, revisions and on-time delivery.</p>
-            <p><a href="https://vecta2d.netlify.app">View video portfolio ↗</a></p>
           </div>
         </div>
         <div>
@@ -503,24 +513,24 @@
           </div>
         </div>
       </div>
+      <p class="note"><strong>A note on my experience.</strong> I chose to learn by building instead of taking a conventional internship. Every project on this page was designed and built by me through self-directed learning, using AI models as a guide, and I treat that work as my hands-on experience. It reflects how I approach new problems: learn what is needed, make it real, and understand it fully.</p>
     </section>
 
     <section class="block" id="contact">
-      <p class="eyebrow">Contact</p>
       <h2>Open to work.</h2>
-      <p class="roles">Software Engineer · Full Stack Developer · Mobile App Developer (Flutter) · Backend Developer · AI Application Developer · Graphic Designer · 2D Motion Designer · 3D Artist</p>
+      <p class="roles">Software Developer · Mobile App Developer (Flutter) · Full-Stack Developer · UI/UX Design</p>
       <p class="contact-mail">darshilsoni2004@gmail.com</p>
-      <p class="contact-phone"><span class="eyebrow">Mobile</span> +91 99245 37005</p>
+      <p class="contact-phone">+91 99245 37005</p>
       <div class="contact-links">
-        <a href="https://www.linkedin.com/in/darshil-soni-175442306">LinkedIn ↗</a>
-        <a href="https://github.com/MATRIX204">GitHub ↗</a>
-        <a href="https://vecta2d.netlify.app">2D video portfolio ↗</a>
-        <a href="https://matrix204.github.io/SketchByDarshil/">Sketches ↗</a>
+        <a href="https://www.linkedin.com/in/darshil-soni-175442306" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/MATRIX204" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://vecta2d.netlify.app" target="_blank" rel="noopener noreferrer">2D video portfolio ↗</a>
+        <a href="https://matrix204.github.io/SketchByDarshil/" target="_blank" rel="noopener noreferrer">Sketches ↗</a>
       </div>
     </section>
   </main>
 
-  <footer class="eyebrow">
+  <footer>
     <span>Darshil Soni</span>
     <span>Ahmedabad, Gujarat, India</span>
   </footer>
